@@ -17,7 +17,7 @@ export default function Sidebar({ currentView, onViewChange }: SidebarProps) {
   const settingsItems = [
     { id: 'settings-org', label: 'Organization', icon: '🏢' },
     { id: 'settings-team', label: 'Team', icon: '👥' },
-    { id: 'settings-billing', label: 'Billing & License', icon: '💳' },
+    { id: 'settings-billing', label: 'Subscription', icon: '💳' },
   ];
 
   return (

@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Lead, LeadStatus, LeadSource, LeadStats, FilterState, User, ActivityLog, CallLog } from './types';
-import type { Task } from './types/task';
 import Dashboard from './components/Dashboard';
 import LeadList from './components/LeadList';
 import LeadModal from './components/LeadModal';
@@ -9,7 +8,6 @@ import ReminderPanel from './components/ReminderPanel';
 import CallLogModal from './components/CallLogModal';
 import CallHistoryPanel from './components/CallHistoryPanel';
 import PipelineView from './components/PipelineView';
-import TaskBoard from './components/TaskBoard';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import AdminPanel from './components/AdminPanel';
@@ -19,17 +17,14 @@ import TeamManagement from './components/settings/TeamManagement';
 import BillingSettings from './components/settings/BillingSettings';
 import QuickAddLeadModal from './components/QuickAddLeadModal';
 import NotesPanel from './components/NotesPanel';
-import DocumentsPanel from './components/DocumentsPanel';
 import LandingPage from './pages/LandingPage';
 import Login from './components/Login';
 import { getLeadNotes } from './utils/notes';
-import { getLeadDocuments } from './utils/documents';
 import { downloadJSON } from './utils/importExport';
 import { getCurrentUser, initializeAuth, logActivity, updateSessionActivity, getLeadActivityLog } from './utils/auth';
 import { calculateLeadScore } from './utils/leadScoring';
 import { getLeadCallLogs } from './utils/callLogs';
 import { startAutomationRunner, checkAutomationRules } from './utils/automation';
-import { getTasks } from './utils/tasks';
 import { useOffline } from './hooks/useOffline';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -99,12 +94,11 @@ export default function App() {
   const [leadActivityLogs, setLeadActivityLogs] = useState<ActivityLog[]>([]);
   const [leadCallLogs, setLeadCallLogs] = useState<CallLog[]>([]);
   const [leadNotes, setLeadNotes] = useState<any[]>([]);
-  const [leadDocuments, setLeadDocuments] = useState<any[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingLead, setEditingLead] = useState<Lead | null>(null);
   const [showCallLogModal, setShowCallLogModal] = useState(false);
   const [showQuickAddModal, setShowQuickAddModal] = useState(false);
-  const [currentView, setCurrentView] = useState<'dashboard' | 'leads' | 'pipeline' | 'trash' | 'tasks' | 'settings-org' | 'settings-team' | 'settings-billing'>('dashboard');
+  const [currentView, setCurrentView] = useState<'dashboard' | 'leads' | 'pipeline' | 'trash' | 'settings-org' | 'settings-team' | 'settings-billing'>('dashboard');
   const [filters, setFilters] = useState<FilterState>({
     status: 'all',
     source: 'all',
@@ -118,25 +112,6 @@ export default function App() {
   const [selectedLeadIds, setSelectedLeadIds] = useState<string[]>([]);
   const [bulkAction, setBulkAction] = useState<'assign' | 'status' | 'delete' | 'export' | null>(null);
   
-  // Task Board State
-  const [tasks, setTasks] = useState<Task[]>([]);
-
-  // Initialize auth and load data
-  useEffect(() => {
-    initializeAuth();
-    const currentUser = getCurrentUser();
-    if (currentUser) {
-      setUser(currentUser);
-      loadLeads();
-      // Load tasks
-      setTasks(getTasks());
-    }
-  }, []);
-
-  // Handle task changes
-  const handleTasksChange = () => {
-    setTasks(getTasks());
-  };
 
   // Session activity tracking
   useEffect(() => {
@@ -181,7 +156,6 @@ export default function App() {
       setLeadActivityLogs(getLeadActivityLog(selectedLead.id));
       setLeadCallLogs(getLeadCallLogs(selectedLead.id));
       setLeadNotes(getLeadNotes(selectedLead.id));
-      setLeadDocuments(getLeadDocuments(selectedLead.id));
     }
   }, [selectedLead]);
 
@@ -498,7 +472,7 @@ export default function App() {
       
       <div className="flex-1 flex flex-col min-w-0 relative z-10">
         <Header 
-          title={currentView === 'dashboard' ? 'Dashboard' : currentView === 'pipeline' ? 'Pipeline' : currentView === 'trash' ? 'Trash' : currentView === 'tasks' ? 'Tasks' : 'Leads'}
+          title={currentView === 'dashboard' ? 'Dashboard' : currentView === 'pipeline' ? 'Pipeline' : currentView === 'trash' ? 'Trash' : 'Leads'}
           stats={stats}
           onAddLead={handleAddLead}
           onImport={() => setIsImportModalOpen(true)}
@@ -514,7 +488,6 @@ export default function App() {
         <main className="flex-1 overflow-y-auto bg-surface">
           <div className="p-3 sm:p-4 md:p-6 pb-20 lg:pb-0">
             {currentView === 'dashboard' && <Dashboard stats={stats} leads={leads} user={user || undefined} />}
-            {currentView === 'tasks' && <TaskBoard tasks={tasks} onTasksChange={handleTasksChange} currentUserId={user?.id || ''} currentUserName={user?.name || ''} />}
             {currentView === 'pipeline' && <PipelineView leads={leads} onViewLead={handleViewLead} onEditLead={handleEditLead} />}
             {currentView === 'trash' && (
             <div className="space-y-4">
@@ -934,12 +907,6 @@ export default function App() {
                   notes={leadNotes}
                   user={user}
                   onNoteAdded={() => setLeadNotes(getLeadNotes(selectedLead.id))}
-                />
-                <DocumentsPanel
-                  leadId={selectedLead.id}
-                  documents={leadDocuments}
-                  user={user}
-                  onDocumentAdded={() => setLeadDocuments(getLeadDocuments(selectedLead.id))}
                 />
               </div>
 
