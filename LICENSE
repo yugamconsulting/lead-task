@@ -1,0 +1,58 @@
+MIT License
+
+Copyright (c) 2026 Yugam Consulting
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Additional Terms
+
+### Production Use Warning
+
+This software is provided AS-IS for demonstration and prototyping purposes.
+
+**BEFORE using in production, you MUST:**
+
+1. Implement backend authentication (this app uses client-side auth)
+2. Move password storage to secure backend
+3. Enable HTTPS
+4. Add proper session management
+5. Implement server-side validation
+6. Add database storage (not localStorage)
+
+Failure to do so may result in:
+- Security vulnerabilities
+- Data breaches
+- Unauthorized access
+- Data loss
+
+### Attribution
+
+If you use this software in your project, please attribute Yugam Consulting.
+
+### Support
+
+For commercial support, contact: support@yugamconsulting.com
+
+---
+
+**Version:** 1.0.0
+**Date:** January 15, 2026
+**Author:** Yugam Consulting

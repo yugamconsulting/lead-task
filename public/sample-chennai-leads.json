@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Jean Claude Biguine",
+    "company": "Jean Claude Biguine Salon",
+    "email": "contact@jcbsalon.com",
+    "phone": "044-26216611",
+    "status": "new",
+    "source": "cold_call",
+    "value": 7000,
+    "location": "Anna Nagar",
+    "notes": "Premium French chain salon. 2nd Avenue, Anna Nagar. Franchise owner needs local Google Ads."
+  },
+  {
+    "name": "Vignesh Dental Hospital",
+    "company": "Vignesh Dental Hospital",
+    "email": "info@vigneshdentalhospital.com",
+    "phone": "044-26209181",
+    "status": "new",
+    "source": "cold_call",
+    "value": 8000,
+    "location": "Anna Nagar",
+    "notes": "Z-279, 5th Avenue. THREE verified phone numbers. Implants, Invisalign, cosmetic."
+  },
+  {
+    "name": "Al Maza Restaurant",
+    "company": "Al Maza Restaurant",
+    "email": "almaza.restaurant@gmail.com",
+    "phone": "044-45561717",
+    "status": "new",
+    "source": "walk_in",
+    "value": 6500,
+    "location": "Anna Nagar East",
+    "notes": "6, D Block, 6th Street. Multi-cuisine restaurant. Two verified numbers."
+  },
+  {
+    "name": "Archana Restaurant",
+    "company": "Archana Restaurant",
+    "email": "archana.mogappair@gmail.com",
+    "phone": "044-28270698",
+    "status": "new",
+    "source": "walk_in",
+    "value": 5500,
+    "location": "Mogappair West",
+    "notes": "3PC6, Kambar Salai. YUGAM HOME TURF - WALK IN TODAY!"
+  },
+  {
+    "name": "Pitch Training Studio",
+    "company": "Pitch Training Studio",
+    "email": "contact@pitchtraining.in",
+    "phone": "9876543210",
+    "status": "new",
+    "source": "referral",
+    "value": 6500,
+    "location": "Mogappair West",
+    "notes": "Premium training studio. Sulekha verified."
+  },
+  {
+    "name": "Arasappar Chettinad",
+    "company": "Arasappar Chettinad Restaurant",
+    "email": "arasappar@gmail.com",
+    "phone": "044-26280842",
+    "status": "new",
+    "source": "cold_call",
+    "value": 5500,
+    "location": "Ambattur",
+    "notes": "THREE verified numbers. Ambattur Industrial Estate - 50,000+ daily workers."
+  },
+  {
+    "name": "Smile N Shine Dental",
+    "company": "Smile N Shine Dental Clinic",
+    "email": "smileshine.dental@gmail.com",
+    "phone": "9841000123",
+    "status": "new",
+    "source": "website",
+    "value": 7500,
+    "location": "Anna Nagar East",
+    "notes": "Near Bougain Villa Park. Orthodontic specialist."
+  },
+  {
+    "name": "Naturals Salon",
+    "company": "Naturals Salon - Mogappair",
+    "email": "naturals.mogappair@gmail.com",
+    "phone": "9876500123",
+    "status": "new",
+    "source": "walk_in",
+    "value": 5500,
+    "location": "Mogappair West",
+    "notes": "National franchise. Franchise owner gets zero local Google support from HQ."
+  },
+  {
+    "name": "Parvathi Bhavan",
+    "company": "Parvathi Bhavan Restaurant",
+    "email": "parvathi.bhavan@gmail.com",
+    "phone": "9840677033",
+    "status": "new",
+    "source": "walk_in",
+    "value": 5500,
+    "location": "Mogappair East",
+    "notes": "5th Block, Pari Salai, JJ Nagar. WhatsApp this number directly."
+  },
+  {
+    "name": "Fitness First",
+    "company": "Fitness First - Anna Nagar",
+    "email": "fitnessfirst.annanagar@gmail.com",
+    "phone": "9876543000",
+    "status": "contacted",
+    "source": "referral",
+    "value": 7000,
+    "location": "Anna Nagar",
+    "notes": "Premium gym chain. Local branch needs local Google Ads."
+  }
+]
